@@ -2,70 +2,50 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KazanSuu — Сувениры Казани</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KazanSuu — Каталог сувениров Казани</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f8faf7;color:#203b2c}
-header{background:#174b35;color:white;padding:25px 18px;text-align:center}
-.logo{font-size:32px;font-weight:bold;letter-spacing:2px}
-header p{color:#e4d39b;margin-bottom:0}
-.hero{text-align:center;padding:35px 15px;background:#eaf1e9}
-h1{font-size:27px}
-.gold{color:#a77c25}
-.categories{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:15px}
-.categories button{border:1px solid #b99a51;background:white;padding:11px 16px;border-radius:22px;color:#174b35}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:15px;max-width:850px;margin:auto}
-.product{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 10px #0001}
-.photo{height:145px;background:linear-gradient(145deg,#dce9dc,#b8cbb8);display:flex;align-items:center;justify-content:center;font-size:58px}
-.info{padding:12px}
-.info h3{margin:0 0 8px;font-size:16px}
-.price{font-weight:bold;color:#a77c25}
-.info p{font-size:13px;color:#65766b}
-.contact{display:block;text-align:center;background:#174b35;color:white;padding:15px;margin:20px;border-radius:10px;text-decoration:none}
-footer{text-align:center;padding:22px;color:#718075;font-size:13px}
+body{margin:0;background:#f7f8f4;color:#193c2d;font-family:Arial,sans-serif}
+header{background:#fff;padding:22px 16px;text-align:center;border-bottom:1px solid #e3e9df}
+.logo{font-size:30px;font-weight:bold;color:#1b6846}
+header p{margin:7px;color:#777}
+.hero{padding:35px 18px;text-align:center;background:#e8f0e8}
+.hero h1{font-size:29px;margin:0 0 12px}
+.hero p{color:#52675a}
+main{max-width:1050px;margin:auto;padding:22px 15px}
+h2{text-align:center;margin:15px 0 25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #0000000d}
+.photo{height:190px;background:#e9eee8;display:flex;align-items:center;justify-content:center;color:#829386;font-size:15px}
+.card h3{padding:0 14px;margin-bottom:5px}
+.card p{padding:0 14px;color:#777;font-size:14px}
+footer{text-align:center;padding:30px;background:#193c2d;color:white;margin-top:35px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">Kazan<span class="gold">Suu</span></div>
+<div class="logo">KazanSuu</div>
 <p>Сувениры с душой из Казани</p>
 </header>
 <section class="hero">
-<h1>Добро пожаловать в <span class="gold">KazanSuu</span></h1>
-<p>Красивые подарки и сувениры из Татарстана</p>
+<h1>Каталог KazanSuu</h1>
+<p>Подарки, сувениры и изделия с символикой Казани</p>
 </section>
-<div class="categories">
-<button onclick="filter('all')">Все товары</button>
-<button onclick="filter('Посуда')">Посуда</button>
-<button onclick="filter('Магниты')">Магниты</button>
-<button onclick="filter('Брелоки')">Брелоки</button>
+<main>
+<h2>Наши товары</h2>
+<div class="grid">
+<div class="card"><div class="photo">Фото товара</div><h3>Сувенирные тарелки</h3><p>Красивые виды Казани</p></div>
+<div class="card"><div class="photo">Фото товара</div><h3>Кружки</h3><p>Подарки с Казанью</p></div>
+<div class="card"><div class="photo">Фото товара</div><h3>Магниты</h3><p>Память о путешествии</p></div>
+<div class="card"><div class="photo">Фото товара</div><h3>Брелоки</h3><p>Сувениры на каждый день</p></div>
+<div class="card"><div class="photo">Фото товара</div><h3>Именные ложки</h3><p>Персональная гравировка</p></div>
+<div class="card"><div class="photo">Фото товара</div><h3>Подарки из Казани</h3><p>Оригинальные изделия KazanSuu</p></div>
 </div>
-<main class="products" id="products">
 </main>
-<a class="contact" href="https://t.me/" target="_blank">Связаться с продавцом</a>
-<footer>© 2026 KazanSuu · Сделано в Казани</footer>
-<script>
-const goods=[
-{name:"Тарелка Казань",category:"Посуда",price:"от 350 ₽",emoji:"🏺"},
-{name:"Кружка Казань",category:"Посуда",price:"от 250 ₽",emoji:"☕"},
-{name:"Магнит Казань",category:"Магниты",price:"от 100 ₽",emoji:"🏰"},
-{name:"Магнит Кул-Шариф",category:"Магниты",price:"от 150 ₽",emoji:"🕌"},
-{name:"Брелок Казань",category:"Брелоки",price:"от 150 ₽",emoji:"🔑"},
-{name:"Брелок Зилант",category:"Брелоки",price:"от 200 ₽",emoji:"🐉"}
-];
-function show(items){
-document.getElementById('products').innerHTML=items.map(p=>`
-<div class="product">
-<div class="photo">${p.emoji}</div>
-<div class="info"><h3>${p.name}</h3>
-<p>${p.category}</p><div class="price">${p.price}</div></div>
-</div>`).join('');
-}
-function filter(c){
-show(c==='all'?goods:goods.filter(p=>p.category===c));
-}
-show(goods);
-</script>
+<footer>
+<strong>KazanSuu</strong>
+<p>Спасибо, что выбираете нас!</p>
+</footer>
 </body>
 </html>
